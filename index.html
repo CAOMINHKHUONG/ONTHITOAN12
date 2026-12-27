@@ -1,6 +1,198 @@
-<!DOCTYPE html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="tao-boi" content="video-tuong-tac"><title>Bài học video tương tác</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;700;800&display=swap"><style>
-*{box-sizing:border-box}body{margin:0;background:#f2f5f4;color:#15272a;font:16px/1.55 "Be Vietnam Pro",system-ui,sans-serif}header{background:#10302f;color:#fff;padding:34px 0}header p{margin:4px 0 0;color:#cfe0dd}h1{margin:0;font-size:28px}
-.k{max-width:1100px;margin:0 auto;padding:0 20px}h2{font-size:19px;margin:28px 0 12px}ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:18px}a{display:block;height:100%;background:#fff;border:1px solid #d5dfdd;border-radius:12px;overflow:hidden;color:inherit;text-decoration:none;padding-bottom:14px}a:hover,a:focus-visible{border-color:#2347b8;outline:0;box-shadow:0 0 0 2px #2347b8}
-img{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;display:block;margin-bottom:12px}b,span{display:block;padding:0 14px}span{color:#566a6d;font-size:14.5px;margin-top:3px}main{padding-bottom:40px}</style></head>
-<body><header><div class="k"><h1>Bài học video tương tác</h1><p>Chọn bài để học. Video tự dừng để hỏi, bài làm được lưu trên máy.</p></div></header><main class="k"><h2>Toán 12, Chương trình mới</h2><ul><li><a href="toan12-khai-niem-nguyen-ham/"><img src="https://i.ytimg.com/vi/LscDajYlLuU/mqdefault.jpg" alt="" width="320" height="180" loading="lazy"><b>Khái niệm nguyên hàm của hàm số</b><span>11 phút, 5 trạm dừng, 10 câu luyện tập</span></a></li></ul></main></body></html>
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ôn Thi Toán 12 — Cuối Kỳ 1 (2026–2027) | GV. Cao Minh Khương</title>
+<style>
+:root{--m:#2563EB;--chu:#1E293B}
+*{box-sizing:border-box}
+body{margin:0;background:#F1F5F9;color:var(--chu);font:16px/1.5 "Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+.khung{max-width:1080px;margin:0 auto;padding:0 16px}
+
+/* Bìa đầu trang (Hero Cover) */
+.dau{
+  position:relative;
+  overflow:hidden;
+  background:linear-gradient(135deg,#0B1530 0%,#1E3A8A 52%,#2563EB 100%);
+  color:#fff;
+  padding:42px 0 36px;
+  box-shadow:0 8px 28px rgba(15,23,42,.22);
+}
+.dau::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  background-image:
+    radial-gradient(circle at 86% 22%,rgba(96,165,250,.32) 0%,transparent 46%),
+    radial-gradient(circle at 12% 85%,rgba(56,189,248,.22) 0%,transparent 44%),
+    linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);
+  background-size:auto,auto,36px 36px,36px 36px;
+  pointer-events:none;
+}
+.bia-noi-dung{position:relative;z-index:2;display:grid;grid-template-columns:1fr auto;gap:24px;align-items:center}
+.bia-nhan{
+  display:inline-flex;align-items:center;gap:8px;
+  padding:5px 14px;border-radius:999px;
+  background:rgba(255,255,255,.13);
+  border:1px solid rgba(255,255,255,.24);
+  font-size:.82rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;
+  color:#DBEAFE;margin-bottom:14px;
+}
+.dau h1{
+  margin:0;
+  font-size:clamp(1.6rem,3.6vw,2.45rem);
+  font-weight:800;line-height:1.2;letter-spacing:-.01em;
+  color:#fff;
+  text-shadow:0 2px 12px rgba(0,0,0,.22);
+}
+.gv-the{
+  display:flex;flex-wrap:wrap;align-items:center;gap:10px 22px;
+  margin-top:16px;padding:12px 18px;
+  border-radius:14px;
+  background:rgba(255,255,255,.12);
+  border:1px solid rgba(255,255,255,.24);
+  backdrop-filter:blur(8px);
+  -webkit-backdrop-filter:blur(8px);
+  width:fit-content;max-width:100%;
+}
+.gv-muc{display:inline-flex;align-items:center;gap:8px;font-size:.98rem;font-weight:600;color:#F8FAFC}
+.gv-muc svg{width:18px;height:18px;flex-shrink:0;color:#93C5FD}
+.gv-muc a{color:#FEF08A;text-decoration:none;font-weight:700}
+.gv-muc a:hover{text-decoration:underline}
+.dau .phu-de{margin:14px 0 0;font-size:.96rem;color:#CBD5E1}
+.thong-ke{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.the-so{
+  display:inline-flex;align-items:center;gap:6px;
+  padding:5px 12px;border-radius:8px;
+  background:rgba(15,23,42,.35);
+  border:1px solid rgba(148,163,184,.28);
+  font-size:.85rem;font-weight:600;color:#E2E8F0;
+}
+.bia-hinh{
+  width:210px;height:180px;flex-shrink:0;
+  display:flex;align-items:center;justify-content:center;
+  opacity:.95;
+}
+.bia-hinh svg{width:100%;height:100%;filter:drop-shadow(0 8px 18px rgba(0,0,0,.25))}
+
+/* Tìm kiếm & Danh sách đề */
+.tim{margin:22px 0 8px}
+.tim input{width:100%;font:inherit;padding:11px 16px;border:1px solid #CBD5E1;border-radius:12px;background:#fff;box-shadow:0 1px 3px rgba(15,23,42,.05)}
+.tim input:focus{outline:none;border-color:var(--m);box-shadow:0 0 0 3px rgba(37,99,235,.15)}
+.nhom{margin:24px 0 8px;font-size:1.14rem;font-weight:700;color:#1E3A8A;display:flex;align-items:center;gap:8px}
+.nhom::before{content:"";width:4px;height:1.1em;border-radius:2px;background:var(--m)}
+.bai{display:grid;grid-template-columns:2.4em minmax(9em,1fr) auto;align-items:center;gap:8px 12px;background:#fff;border:1px solid #E2E8F0;border-radius:14px;padding:10px 14px;margin:9px 0;box-shadow:0 1px 3px rgba(15,23,42,.04);transition:transform .15s ease,box-shadow .15s ease,border-color .15s ease}
+.bai:hover{transform:translateY(-1px);box-shadow:0 6px 16px rgba(37,99,235,.1);border-color:#93C5FD}
+.so{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-size:.88rem;font-weight:700;background:#DBEAFE;color:#1E40AF}
+.ten{font-weight:700;overflow-wrap:anywhere;color:#0F172A}
+.nut{display:grid;grid-template-columns:repeat(4,122px);gap:6px}
+.n{display:flex;align-items:center;justify-content:center;gap:6px;min-height:37px;padding:6px 8px;border-radius:6px;color:#fff;text-decoration:none;font-weight:600;font-size:.88rem;white-space:nowrap;transition:filter .15s ease}
+.n:hover{filter:brightness(1.12)}.n:focus-visible{outline:3px solid #111;outline-offset:2px}
+.bai-giang{background:#1C7378}.luyen-tap{background:#2C5D96}.lam-bai{background:#BA3A2C}.trinh-chieu{background:#8D3567}
+.trong{visibility:hidden}
+[hidden]{display:none!important}
+footer{text-align:center;color:#64748B;padding:24px 0 32px;font-size:.9rem}
+
+@media(max-width:860px){
+  .bia-noi-dung{grid-template-columns:1fr}
+  .bia-hinh{display:none}
+  .bai{grid-template-columns:2.2em 1fr}
+  .nut{grid-column:1/-1;grid-template-columns:repeat(4,1fr)}
+}
+@media(max-width:560px){
+  .dau{padding:28px 0 26px}
+  .gv-the{padding:10px 14px;gap:8px 14px}
+  .gv-muc{font-size:.92rem}
+  .nut{grid-template-columns:1fr 1fr}
+  .n{min-height:44px}
+  .trong{display:none}
+}
+</style>
+</head>
+<body>
+<header class="dau">
+  <div class="khung bia-noi-dung">
+    <div>
+      <div class="bia-nhan">✦ Chương trình GDPT 2018 • Toán 12</div>
+      <h1>Ôn Thi Toán 12 — Cuối Kỳ 1 (2026–2027)</h1>
+      <div class="gv-the" aria-label="Thông tin giáo viên">
+        <span class="gv-muc">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          GV: Cao Minh Khương
+        </span>
+        <span class="gv-muc">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+          Trường THPT Tân Túc
+        </span>
+        <span class="gv-muc">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          <a href="tel:0389948120">0389 948 120</a>
+        </span>
+      </div>
+      <p class="phu-de">Tuyển tập đề kiểm tra chính thức các Sở GD&amp;ĐT (nguồn: toanmath.com)</p>
+      <div class="thong-ke">
+        <span class="the-so">📚 12 Đề thi chuẩn</span>
+        <span class="the-so">🎯 4 Chế độ tương tác</span>
+        <span class="the-so">✅ Lời giải chi tiết &amp; Hình vẽ</span>
+      </div>
+    </div>
+    <div class="bia-hinh" aria-hidden="true">
+      <svg viewBox="0 0 220 190" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <rect x="14" y="14" width="192" height="162" rx="22" fill="rgba(255,255,255,0.08)" stroke="rgba(191,219,254,0.32)" stroke-width="1.5"/>
+        <!-- Hệ trục tọa độ Oxyz / Oxy minh họa -->
+        <line x1="36" y1="138" x2="188" y2="138" stroke="#93C5FD" stroke-width="1.6" stroke-linecap="round"/>
+        <polygon points="188,138 181,134 181,142" fill="#93C5FD"/>
+        <line x1="56" y1="158" x2="56" y2="34" stroke="#93C5FD" stroke-width="1.6" stroke-linecap="round"/>
+        <polygon points="56,34 52,41 60,41" fill="#93C5FD"/>
+        <!-- Đồ thị hàm số bậc ba -->
+        <path d="M 42 150 C 66 56, 94 56, 112 104 C 128 148, 152 142, 178 48" stroke="#FDE047" stroke-width="3.2" stroke-linecap="round" fill="none"/>
+        <!-- Điểm cực trị -->
+        <circle cx="80" cy="79" r="4.5" fill="#38BDF8" stroke="#fff" stroke-width="1.8"/>
+        <circle cx="141" cy="133" r="4.5" fill="#38BDF8" stroke="#fff" stroke-width="1.8"/>
+        <!-- Ký hiệu toán học trang trí -->
+        <text x="150" y="54" fill="#DBEAFE" font-size="16" font-weight="700" font-family="Georgia,serif" font-style="italic">f(x)</text>
+        <text x="180" y="154" fill="#93C5FD" font-size="13" font-family="Georgia,serif" font-style="italic">x</text>
+        <text x="41" y="46" fill="#93C5FD" font-size="13" font-family="Georgia,serif" font-style="italic">y</text>
+        <text x="38" y="153" fill="#BFDBFE" font-size="12" font-family="Georgia,serif" font-style="italic">O</text>
+        <text x="116" y="48" fill="rgba(255,255,255,0.45)" font-size="18" font-family="Georgia,serif">∫</text>
+        <text x="166" y="114" fill="rgba(255,255,255,0.4)" font-size="15" font-family="Georgia,serif">Δ</text>
+      </svg>
+    </div>
+  </div>
+</header>
+<main class="khung">
+<div class="tim" hidden><input type="search" placeholder="Tìm đề theo tên tỉnh, mã đề…" aria-label="Tìm đề"></div>
+<div class="bai"><span class="so">1</span><div class="ten">ĐỀ KIỂM TRA CUỐI HỌC KỲ I - TOÁN 12 - MÃ ĐỀ 2604</div><div class="nut"><a class="n bai-giang" href="de/toan12-hk1-2604-bai-giang.html" target="_blank" rel="noopener"><span aria-hidden="true">📖</span> Bài giảng</a><a class="n luyen-tap" href="de/toan12-hk1-2604-luyen-tap.html" target="_blank" rel="noopener"><span aria-hidden="true">✍️</span> Luyện tập</a><a class="n lam-bai" href="de/toan12-hk1-2604-lam-bai.html" target="_blank" rel="noopener"><span aria-hidden="true">📝</span> Làm bài</a><a class="n trinh-chieu" href="de/toan12-hk1-2604-trinh-chieu.html" target="_blank" rel="noopener"><span aria-hidden="true">🖥️</span> Trình chiếu</a></div></div>
+<h2 class="nhom">Đề chính thức các Sở GD&amp;ĐT</h2>
+<div class="bai"><span class="so">2</span><div class="ten">Sở GD&amp;ĐT TP. Hồ Chí Minh — Mã đề 2601 (CK1 Toán 12 2026–2027)</div><div class="nut"><a class="n bai-giang" href="de/ck1-tphcm-2026-bai-giang.html" target="_blank" rel="noopener"><span aria-hidden="true">📖</span> Bài giảng</a><a class="n luyen-tap" href="de/ck1-tphcm-2026-luyen-tap.html" target="_blank" rel="noopener"><span aria-hidden="true">✍️</span> Luyện tập</a><a class="n lam-bai" href="de/ck1-tphcm-2026-lam-bai.html" target="_blank" rel="noopener"><span aria-hidden="true">📝</span> Làm bài</a><a class="n trinh-chieu" href="de/ck1-tphcm-2026-trinh-chieu.html" target="_blank" rel="noopener"><span aria-hidden="true">🖥️</span> Trình chiếu</a></div></div>
+<div class="bai"><span class="so">3</span><div class="ten">Sở GD&amp;ĐT Hà Nội — Mã đề 1205 (CK1 Toán 12 2026–2027)</div><div class="nut"><a class="n bai-giang" href="de/ck1-hanoi-2026-bai-giang.html" target="_blank" rel="noopener"><span aria-hidden="true">📖</span> Bài giảng</a><a class="n luyen-tap" href="de/ck1-hanoi-2026-luyen-tap.html" target="_blank" rel="noopener"><span aria-hidden="true">✍️</span> Luyện tập</a><a class="n lam-bai" href="de/ck1-hanoi-2026-lam-bai.html" target="_blank" rel="noopener"><span aria-hidden="true">📝</span> Làm bài</a><a class="n trinh-chieu" href="de/ck1-hanoi-2026-trinh-chieu.html" target="_blank" rel="noopener"><span aria-hidden="true">🖥️</span> Trình chiếu</a></div></div>
+<div class="bai"><span class="so">4</span><div class="ten">Sở GD&amp;ĐT Đồng Nai — Mã đề 1202 (CK1 Toán 12 2026–2027)</div><div class="nut"><a class="n bai-giang" href="de/ck1-dongnai-2026-bai-giang.html" target="_blank" rel="noopener"><span aria-hidden="true">📖</span> Bài giảng</a><a class="n luyen-tap" href="de/ck1-dongnai-2026-luyen-tap.html" target="_blank" rel="noopener"><span aria-hidden="true">✍️</span> Luyện tập</a><a class="n lam-bai" href="de/ck1-dongnai-2026-lam-bai.html" target="_blank" rel="noopener"><span aria-hidden="true">📝</span> Làm bài</a><a class="n trinh-chieu" href="de/ck1-dongnai-2026-trinh-chieu.html" target="_blank" rel="noopener"><span aria-hidden="true">🖥️</span> Trình chiếu</a></div></div>
+<div class="bai"><span class="so">5</span><div class="ten">Sở GD&amp;ĐT Quảng Ninh — Mã đề 0101 (CK1 Toán 12 2026–2027)</div><div class="nut"><a class="n bai-giang" href="de/ck1-quangninh-2026-bai-giang.html" target="_blank" rel="noopener"><span aria-hidden="true">📖</span> Bài giảng</a><a class="n luyen-tap" href="de/ck1-quangninh-2026-luyen-tap.html" target="_blank" rel="noopener"><span aria-hidden="true">✍️</span> Luyện tập</a><a class="n lam-bai" href="de/ck1-quangninh-2026-lam-bai.html" target="_blank" rel="noopener"><span aria-hidden="true">📝</span> Làm bài</a><a class="n trinh-chieu" href="de/ck1-quangninh-2026-trinh-chieu.html" target="_blank" rel="noopener"><span aria-hidden="true">🖥️</span> Trình chiếu</a></div></div>
+<div class="bai"><span class="so">6</span><div class="ten">Sở GD&amp;ĐT Lạng Sơn — Mã đề 255 (CK1 Toán 12 2026–2027)</div><div class="nut"><a class="n bai-giang" href="de/ck1-langson-2026-bai-giang.html" target="_blank" rel="noopener"><span aria-hidden="true">📖</span> Bài giảng</a><a class="n luyen-tap" href="de/ck1-langson-2026-luyen-tap.html" target="_blank" rel="noopener"><span aria-hidden="true">✍️</span> Luyện tập</a><a class="n lam-bai" href="de/ck1-langson-2026-lam-bai.html" target="_blank" rel="noopener"><span aria-hidden="true">📝</span> Làm bài</a><a class="n trinh-chieu" href="de/ck1-langson-2026-trinh-chieu.html" target="_blank" rel="noopener"><span aria-hidden="true">🖥️</span> Trình chiếu</a></div></div>
+<div class="bai"><span class="so">7</span><div class="ten">Sở GD&amp;ĐT Khánh Hòa — Mã đề 1201 (CK1 Toán 12 2026–2027)</div><div class="nut"><a class="n bai-giang" href="de/ck1-khanhhoa-2026-bai-giang.html" target="_blank" rel="noopener"><span aria-hidden="true">📖</span> Bài giảng</a><a class="n luyen-tap" href="de/ck1-khanhhoa-2026-luyen-tap.html" target="_blank" rel="noopener"><span aria-hidden="true">✍️</span> Luyện tập</a><a class="n lam-bai" href="de/ck1-khanhhoa-2026-lam-bai.html" target="_blank" rel="noopener"><span aria-hidden="true">📝</span> Làm bài</a><a class="n trinh-chieu" href="de/ck1-khanhhoa-2026-trinh-chieu.html" target="_blank" rel="noopener"><span aria-hidden="true">🖥️</span> Trình chiếu</a></div></div>
+<div class="bai"><span class="so">8</span><div class="ten">Sở GD&amp;ĐT Hà Tĩnh (CK1 Toán 12 2026–2027)</div><div class="nut"><a class="n bai-giang" href="de/ck1-hatinh-2026-bai-giang.html" target="_blank" rel="noopener"><span aria-hidden="true">📖</span> Bài giảng</a><a class="n luyen-tap" href="de/ck1-hatinh-2026-luyen-tap.html" target="_blank" rel="noopener"><span aria-hidden="true">✍️</span> Luyện tập</a><a class="n lam-bai" href="de/ck1-hatinh-2026-lam-bai.html" target="_blank" rel="noopener"><span aria-hidden="true">📝</span> Làm bài</a><a class="n trinh-chieu" href="de/ck1-hatinh-2026-trinh-chieu.html" target="_blank" rel="noopener"><span aria-hidden="true">🖥️</span> Trình chiếu</a></div></div>
+<div class="bai"><span class="so">9</span><div class="ten">Sở GD&amp;ĐT Phú Thọ — Mã đề 1203 (CK1 Toán 12 2026–2027)</div><div class="nut"><a class="n bai-giang" href="de/ck1-phutho-2026-bai-giang.html" target="_blank" rel="noopener"><span aria-hidden="true">📖</span> Bài giảng</a><a class="n luyen-tap" href="de/ck1-phutho-2026-luyen-tap.html" target="_blank" rel="noopener"><span aria-hidden="true">✍️</span> Luyện tập</a><a class="n lam-bai" href="de/ck1-phutho-2026-lam-bai.html" target="_blank" rel="noopener"><span aria-hidden="true">📝</span> Làm bài</a><a class="n trinh-chieu" href="de/ck1-phutho-2026-trinh-chieu.html" target="_blank" rel="noopener"><span aria-hidden="true">🖥️</span> Trình chiếu</a></div></div>
+<div class="bai"><span class="so">10</span><div class="ten">Sở GD&amp;ĐT Tây Ninh — Mã đề 204 (CK1 Toán 12 2026–2027)</div><div class="nut"><a class="n bai-giang" href="de/ck1-tayninh-2026-bai-giang.html" target="_blank" rel="noopener"><span aria-hidden="true">📖</span> Bài giảng</a><a class="n luyen-tap" href="de/ck1-tayninh-2026-luyen-tap.html" target="_blank" rel="noopener"><span aria-hidden="true">✍️</span> Luyện tập</a><a class="n lam-bai" href="de/ck1-tayninh-2026-lam-bai.html" target="_blank" rel="noopener"><span aria-hidden="true">📝</span> Làm bài</a><a class="n trinh-chieu" href="de/ck1-tayninh-2026-trinh-chieu.html" target="_blank" rel="noopener"><span aria-hidden="true">🖥️</span> Trình chiếu</a></div></div>
+<div class="bai"><span class="so">11</span><div class="ten">Sở GD&amp;ĐT Tuyên Quang — Mã đề 1205 (CK1 Toán 12 2026–2027)</div><div class="nut"><a class="n bai-giang" href="de/ck1-tuyenquang-2026-bai-giang.html" target="_blank" rel="noopener"><span aria-hidden="true">📖</span> Bài giảng</a><a class="n luyen-tap" href="de/ck1-tuyenquang-2026-luyen-tap.html" target="_blank" rel="noopener"><span aria-hidden="true">✍️</span> Luyện tập</a><a class="n lam-bai" href="de/ck1-tuyenquang-2026-lam-bai.html" target="_blank" rel="noopener"><span aria-hidden="true">📝</span> Làm bài</a><a class="n trinh-chieu" href="de/ck1-tuyenquang-2026-trinh-chieu.html" target="_blank" rel="noopener"><span aria-hidden="true">🖥️</span> Trình chiếu</a></div></div>
+<div class="bai"><span class="so">12</span><div class="ten">Sở GD&amp;ĐT Vĩnh Long — Mã đề 1202 (CK1 Toán 12 2026–2027)</div><div class="nut"><a class="n bai-giang" href="de/ck1-vinhlong-2026-bai-giang.html" target="_blank" rel="noopener"><span aria-hidden="true">📖</span> Bài giảng</a><a class="n luyen-tap" href="de/ck1-vinhlong-2026-luyen-tap.html" target="_blank" rel="noopener"><span aria-hidden="true">✍️</span> Luyện tập</a><a class="n lam-bai" href="de/ck1-vinhlong-2026-lam-bai.html" target="_blank" rel="noopener"><span aria-hidden="true">📝</span> Làm bài</a><a class="n trinh-chieu" href="de/ck1-vinhlong-2026-trinh-chieu.html" target="_blank" rel="noopener"><span aria-hidden="true">🖥️</span> Trình chiếu</a></div></div>
+<p id="khong" hidden>Không có đề nào khớp.</p>
+</main>
+<footer>© 2026–2027 • GV. Cao Minh Khương — Trường THPT Tân Túc</footer>
+<script id="du-lieu" type="application/json">{"tieu_de": "Ôn Thi Toán 12 — Cuối Kỳ 1 (2026–2027)", "phu_de": "GV: Cao Minh Khương — Trường THPT Tân Túc — ĐT: 0389948120 | Tuyển tập đề kiểm tra chính thức các Sở GD&ĐT (nguồn: toanmath.com)", "chan_trang": "", "mau": "#2563EB", "de": [{"ma": "toan12-hk1-2604", "ten": "ĐỀ KIỂM TRA CUỐI HỌC KỲ I - TOÁN 12 - MÃ ĐỀ 2604", "ban": ["bai-giang", "luyen-tap", "lam-bai", "trinh-chieu"]}, {"ma": "ck1-tphcm-2026", "ten": "Sở GD&ĐT TP. Hồ Chí Minh — Mã đề 2601 (CK1 Toán 12 2026–2027)", "nhom": "Đề chính thức các Sở GD&ĐT", "ban": ["bai-giang", "luyen-tap", "lam-bai", "trinh-chieu"]}, {"ma": "ck1-hanoi-2026", "ten": "Sở GD&ĐT Hà Nội — Mã đề 1205 (CK1 Toán 12 2026–2027)", "nhom": "Đề chính thức các Sở GD&ĐT", "ban": ["bai-giang", "luyen-tap", "lam-bai", "trinh-chieu"]}, {"ma": "ck1-dongnai-2026", "ten": "Sở GD&ĐT Đồng Nai — Mã đề 1202 (CK1 Toán 12 2026–2027)", "nhom": "Đề chính thức các Sở GD&ĐT", "ban": ["bai-giang", "luyen-tap", "lam-bai", "trinh-chieu"]}, {"ma": "ck1-quangninh-2026", "ten": "Sở GD&ĐT Quảng Ninh — Mã đề 0101 (CK1 Toán 12 2026–2027)", "nhom": "Đề chính thức các Sở GD&ĐT", "ban": ["bai-giang", "luyen-tap", "lam-bai", "trinh-chieu"]}, {"ma": "ck1-langson-2026", "ten": "Sở GD&ĐT Lạng Sơn — Mã đề 255 (CK1 Toán 12 2026–2027)", "nhom": "Đề chính thức các Sở GD&ĐT", "ban": ["bai-giang", "luyen-tap", "lam-bai", "trinh-chieu"]}, {"ma": "ck1-khanhhoa-2026", "ten": "Sở GD&ĐT Khánh Hòa — Mã đề 1201 (CK1 Toán 12 2026–2027)", "nhom": "Đề chính thức các Sở GD&ĐT", "ban": ["bai-giang", "luyen-tap", "lam-bai", "trinh-chieu"]}, {"ma": "ck1-hatinh-2026", "ten": "Sở GD&ĐT Hà Tĩnh (CK1 Toán 12 2026–2027)", "nhom": "Đề chính thức các Sở GD&ĐT", "ban": ["bai-giang", "luyen-tap", "lam-bai", "trinh-chieu"]}, {"ma": "ck1-phutho-2026", "ten": "Sở GD&ĐT Phú Thọ — Mã đề 1203 (CK1 Toán 12 2026–2027)", "nhom": "Đề chính thức các Sở GD&ĐT", "ban": ["bai-giang", "luyen-tap", "lam-bai", "trinh-chieu"]}, {"ma": "ck1-tayninh-2026", "ten": "Sở GD&ĐT Tây Ninh — Mã đề 204 (CK1 Toán 12 2026–2027)", "nhom": "Đề chính thức các Sở GD&ĐT", "ban": ["bai-giang", "luyen-tap", "lam-bai", "trinh-chieu"]}, {"ma": "ck1-tuyenquang-2026", "ten": "Sở GD&ĐT Tuyên Quang — Mã đề 1205 (CK1 Toán 12 2026–2027)", "nhom": "Đề chính thức các Sở GD&ĐT", "ban": ["bai-giang", "luyen-tap", "lam-bai", "trinh-chieu"]}, {"ma": "ck1-vinhlong-2026", "ten": "Sở GD&ĐT Vĩnh Long — Mã đề 1202 (CK1 Toán 12 2026–2027)", "nhom": "Đề chính thức các Sở GD&ĐT", "ban": ["bai-giang", "luyen-tap", "lam-bai", "trinh-chieu"]}]}</script>
+<script>
+(function(){
+  var b=[].slice.call(document.querySelectorAll('.bai')),t=document.querySelector('.tim');
+  if(b.length<9)return; t.hidden=false;
+  function g(s){return s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d').replace(/Đ/g,'D').toLowerCase()}
+  t.firstChild.addEventListener('input',function(){
+    var q=g(this.value.trim()),n=0;
+    b.forEach(function(x){var ok=g(x.children[1].textContent).indexOf(q)>=0;x.hidden=!ok;n+=ok});
+    document.querySelectorAll('.nhom').forEach(function(h){var x=h.nextElementSibling,c=false;while(x&&x.className==='bai'){c=c||!x.hidden;x=x.nextElementSibling}h.hidden=!c});
+    document.getElementById('khong').hidden=n>0;
+  });
+})();
+</script>
+</body>
+</html>
